@@ -158,6 +158,24 @@ if executable_exists "$HOME/github/corpus-loop/bin/cl"; then
   alias corpus="$HOME/github/corpus-loop/bin/cl"
 fi
 
+# Renga autonomous coding loop
+if [[ -f "$HOME/github/renga/bin/renga.ts" ]]; then
+  _renga_node=""
+  for _renga_candidate in \
+    "$HOME/.local/share/mise/installs/node/25/bin/node" \
+    "$HOME/.local/share/mise/installs/node/26/bin/node" \
+    "$HOME/.local/share/mise/installs/node/latest/bin/node"; do
+    if [[ -x "$_renga_candidate" ]]; then
+      _renga_node="$_renga_candidate"
+      break
+    fi
+  done
+  if [[ -n "$_renga_node" ]] || command_exists node; then
+    alias renga="${_renga_node:-node} $HOME/github/renga/bin/renga.ts"
+  fi
+  unset _renga_node _renga_candidate
+fi
+
 # Personal SSH to remote machines; uses direct SSH unless the work Tailscale profile needs the OrbStack proxy.
 if command_exists ssh; then
   _personal_tailnet_ssh_route() {
