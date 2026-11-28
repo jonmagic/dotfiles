@@ -254,10 +254,10 @@ if command_exists ssh; then
       return 2
     fi
 
-    local path
-    for path in "$@"; do
-      if [[ ! -e "$path" ]]; then
-        echo "wasp-put: no such file or directory: $path" >&2
+    local file
+    for file in "$@"; do
+      if [[ ! -e "$file" ]]; then
+        echo "wasp-put: no such file or directory: $file" >&2
         return 1
       fi
     done
@@ -282,8 +282,8 @@ if command_exists ssh; then
       scp -r "$@" "wasp:${remote_dir}/" || return
     fi
 
-    for path in "$@"; do
-      printf '%s\n' "${remote_dir}/${path:t}"
+    for file in "$@"; do
+      printf '%s\n' "${remote_dir}/${file:t}"
     done
   }
 
